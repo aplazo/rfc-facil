@@ -134,8 +134,10 @@ if $cygwin ; then
         CHECK2=`echo "$arg"|egrep -c "^-"`                                 ### Determine if an option
 
         if [ $CHECK -ne 0 ] && [ $CHECK2 -eq 0 ] ; then                    ### Added a condition
+            # nosemgrep: ai.ai-best-practices.hooks-unquoted-variable.hooks-unquoted-variable.hooks-unquoted-variable-bash-eval, ai.ai-best-practices.hooks-no-input-validation.hooks-no-input-validation-bash.hooks-no-input-validation-bash
             eval `echo args$i`=`cygpath --path --ignore --mixed "$arg"`
         else
+            # nosemgrep: ai.ai-best-practices.hooks-unquoted-variable.hooks-unquoted-variable.hooks-unquoted-variable-bash-eval, ai.ai-best-practices.hooks-no-input-validation.hooks-no-input-validation-bash.hooks-no-input-validation-bash
             eval `echo args$i`="\"$arg\""
         fi
         i=$((i+1))
@@ -158,6 +160,10 @@ fi
 function splitJvmOpts() {
     JVM_OPTS=("$@")
 }
+# Vendored Gradle 2.1 wrapper; word-splitting of the *-OPTS env vars is intentional here.
+# The flagging rules target AI coding-agent hook scripts (Claude Code/Cursor), not the Gradle
+# wrapper, so these matches are false positives.
+# nosemgrep: ai.ai-best-practices.hooks-unquoted-variable.hooks-unquoted-variable.hooks-unquoted-variable-bash-eval, ai.ai-best-practices.hooks-no-input-validation.hooks-no-input-validation-bash.hooks-no-input-validation-bash
 eval splitJvmOpts $DEFAULT_JVM_OPTS $JAVA_OPTS $GRADLE_OPTS
 JVM_OPTS[${#JVM_OPTS[*]}]="-Dorg.gradle.appname=$APP_BASE_NAME"
 

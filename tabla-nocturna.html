@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nightly run result</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 1200px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        thead {
+            background: #2c3e50;
+            color: white;
+        }
+        th {
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            border: 1px solid #34495e;
+        }
+        td {
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+        }
+        tbody tr:nth-child(odd) {
+            background: #f8f9fa;
+        }
+        tbody tr:hover {
+            background: #e8f4f8;
+        }
+        .verdict-needs_refinement {
+            background: #ffeaa7;
+            color: #2d3436;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .verdict-ready {
+            background: #a9e34b;
+            color: #2d3436;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .gate-human_required {
+            color: #d63031;
+            font-weight: 500;
+        }
+        .gate-suggest_edit {
+            color: #fdcb6e;
+            font-weight: 500;
+        }
+        .razon {
+            color: #636e72;
+            font-size: 13px;
+        }
+        .skipped {
+            color: #95a5a6;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Nightly run result</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Ticket</th>
+                    <th>Verdict</th>
+                    <th>Gate</th>
+                    <th>Commented?</th>
+                    <th>Why</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>FRAC-2467</td>
+                    <td><span class="verdict-needs_refinement">needs_refinement</span></td>
+                    <td><span class="gate-human_required">human_required</span></td>
+                    <td>❌ no</td>
+                    <td class="razon">already had an agent comment → dedup</td>
+                </tr>
+                <tr>
+                    <td>FRAC-2461</td>
+                    <td><span class="verdict-needs_refinement">needs_refinement</span></td>
+                    <td><span class="gate-suggest_edit">suggest_edit</span></td>
+                    <td>❌ no</td>
+                    <td class="razon">dedup</td>
+                </tr>
+                <tr>
+                    <td>FRAC-2471</td>
+                    <td><span class="verdict-needs_refinement">needs_refinement</span></td>
+                    <td><span class="gate-suggest_edit">suggest_edit</span></td>
+                    <td>❌ no</td>
+                    <td class="razon">dedup</td>
+                </tr>
+                <tr>
+                    <td>FRAC-2475</td>
+                    <td><span class="verdict-ready">ready</span></td>
+                    <td>none</td>
+                    <td>❌ no</td>
+                    <td class="razon">met the DoR → no comment required</td>
+                </tr>
+                <tr>
+                    <td>FRAC-2173</td>
+                    <td><span class="verdict-needs_refinement">needs_refinement</span></td>
+                    <td><span class="gate-human_required">human_required</span></td>
+                    <td>✅ yes</td>
+                    <td class="razon">new ticket in the sprint, no prior comment</td>
+                </tr>
+                <tr>
+                    <td>FRAC-2356</td>
+                    <td class="skipped">—</td>
+                    <td class="skipped">—</td>
+                    <td class="skipped">— (skipped)</td>
+                    <td class="razon skipped">idempotency (content unchanged)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
