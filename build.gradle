@@ -3,7 +3,7 @@ apply plugin: 'me.tatarka.retrolambda'
 apply plugin: 'maven-publish'
 
 sourceCompatibility = 1.8
-version = '2.1.0'
+version = '2.1.1'
 
 buildscript {
     repositories {
@@ -34,7 +34,7 @@ publishing {
         maven(MavenPublication) {
             groupId = 'com.josketres'
             artifactId = 'rfcfacil'
-            version = "2.1.0"
+            version = "2.1.1"
             from components.java
 
             pom {
